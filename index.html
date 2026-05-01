@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Electrical & Automation Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ============================================
+           RESET & BASE
+           ============================================ */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* ===== DARK THEME (default) ===== */
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: #1a1f35;
+            --bg-code: #0d1117;
+            --accent: #00d4aa;
+            --accent-dim: rgba(0, 212, 170, 0.15);
+            --accent-glow: rgba(0, 212, 170, 0.4);
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #1e293b;
+            --terminal-green: #00ff88;
+            --terminal-dim: #00cc6a;
+        }
+
+        /* ===== LIGHT THEME ===== */
+        body.light {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-code: #1e293b;
+            --accent: #0d9488;
+            --accent-dim: rgba(13, 148, 136, 0.12);
+            --accent-glow: rgba(13, 148, 136, 0.3);
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --terminal-green: #00ff88;
+            --terminal-dim: #00cc6a;
+        }
+        body.light nav { background: rgba(248,250,252,0.9); border-bottom-color: var(--border); }
+        body.light .nav-logo span { color: var(--text-muted); }
+        body.light .hero {
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(13,148,136,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(59,130,246,0.04) 0%, transparent 50%);
+        }
+        body.light .project-thumb .placeholder { background: linear-gradient(135deg,#e2e8f0,#f1f5f9); color: var(--text-muted); }
+        body.light .hero-image .placeholder-avatar { background: var(--bg-secondary); }
+        body.light .edu-card:hover, body.light .contact-info-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background .4s, color .4s;
+        }
+        a { color: var(--accent); text-decoration: none; transition: .3s; }
+        a:hover { color: #fff; }
+
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(10, 14, 26, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 64px;
+        }
+        .nav-logo { font-family: 'Fira Code',monospace; font-size: 1.1rem; font-weight: 600; color: var(--accent); }
+        .nav-logo span { color: var(--text-muted); }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a {
+            font-size: .85rem; font-weight: 500; color: var(--text-secondary);
+            text-transform: uppercase; letter-spacing: 1px; position: relative;
+        }
+        .nav-links a::after {
+            content:''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+            background: var(--accent); transition: .3s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+        .nav-links a:hover::after { width: 100%; }
+        .hamburger { display: none; cursor: pointer; font-size: 1.4rem; color: var(--text-primary); }
+
+        /* ===== THEME TOGGLE ===== */
+        .theme-toggle {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 50px;
+            padding: 6px 10px; cursor: pointer;
+            display: flex; align-items: center; gap: 6px;
+            font-size: .85rem; color: var(--text-secondary); transition: .3s;
+        }
+        .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+        .theme-toggle .icon { font-size: 1rem; }
+        .theme-toggle .label { font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+
+        /* ============================================
+           HERO
+           ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            padding: 6rem 2rem 4rem;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(0,212,170,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(130,170,255,0.05) 0%, transparent 50%);
+        }
+        .hero-grid {
+            max-width: 1100px; width: 100%;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 4rem; align-items: center;
+        }
+        .hero-text h1 { font-size: 3.2rem; font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
+        .hero-text h1 .accent { color: var(--accent); }
+        .hero-text .subtitle { font-size: 1.15rem; color: var(--text-secondary); margin-bottom: 2rem; max-width: 460px; }
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn {
+            padding: .75rem 1.8rem; border-radius: 8px;
+            font-weight: 600; font-size: .9rem; cursor: pointer; border: none; transition: all .3s;
+        }
+        .btn-primary { background: var(--accent); color: var(--bg-primary); }
+        .btn-primary:hover { box-shadow: 0 0 25px var(--accent-glow); transform: translateY(-2px); }
+        .btn-outline { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
+        .btn-outline:hover { background: var(--accent); color: var(--bg-primary); }
+        .hero-image { display: flex; justify-content: center; }
+        .hero-image .avatar-wrapper {
+            width: 320px; height: 320px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #82aaff);
+            padding: 4px; animation: float 6s ease-in-out infinite;
+        }
+        .hero-image .avatar-wrapper img {
+            width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid var(--bg-primary);
+        }
+        .hero-image .placeholder-avatar {
+            width: 100%; height: 100%; border-radius: 50%;
+            background: var(--bg-secondary); border: 4px solid var(--bg-primary);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 5rem; color: var(--accent);
+        }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+        /* ============================================
+           SECTIONS
+           ============================================ */
+        section { padding: 5rem 2rem; }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-header h2 { font-size: 2.2rem; font-weight: 700; margin-bottom: .5rem; }
+        .section-header h2 .accent { color: var(--accent); }
+        .section-header p { color: var(--text-secondary); font-size: 1rem; }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        /* ============================================
+           ABOUT / EDUCATION
+           ============================================ */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+        .about-text p { color: var(--text-secondary); margin-bottom: 1.5rem; font-size: .95rem; }
+        .edu-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem;
+            transition: .3s;
+        }
+        .edu-card:hover { border-color: var(--accent); box-shadow: 0 0 20px rgba(0,212,170,0.1); }
+        .edu-card .edu-icon {
+            width: 42px; height: 42px; border-radius: 10px;
+            background: var(--accent-dim);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--accent); font-size: 1.1rem; margin-bottom: .8rem;
+        }
+        .edu-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: .3rem; }
+        .edu-card p { font-size: .85rem; color: var(--text-secondary); }
+
+        /* ============================================
+           SKILLS — TERMINAL STYLE (like reference image)
+           ============================================ */
+        #skills { background: var(--bg-secondary); }
+        .skills-terminal {
+            background: #0a0e1a;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            overflow: hidden;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+        .terminal-header {
+            display: flex; align-items: center; gap: .6rem;
+            padding: .8rem 1.2rem;
+            background: rgba(255,255,255,0.04);
+            border-bottom: 1px solid #1e293b;
+        }
+        .terminal-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .terminal-dot.red { background: #ff5f57; }
+        .terminal-dot.yellow { background: #febc2e; }
+        .terminal-dot.green { background: #28c840; }
+        .terminal-title {
+            margin-left: auto; font-family: 'Fira Code',monospace;
+            font-size: .75rem; color: #64748b;
+        }
+        .terminal-body {
+            padding: 1.5rem 2rem;
+            font-family: 'Fira Code', monospace;
+            font-size: .82rem;
+            line-height: 2;
+        }
+        .terminal-section-title {
+            color: #00ff88;
+            font-weight: 600;
+            font-size: .85rem;
+            margin-top: 1.2rem;
+            margin-bottom: .4rem;
+        }
+        .terminal-section-title:first-child { margin-top: 0; }
+        .terminal-line {
+            display: flex; align-items: baseline;
+            padding: 1px 0;
+            transition: background .2s;
+        }
+        .terminal-line:hover { background: rgba(0,255,136,0.04); }
+        .terminal-arrow { color: #00ff88; margin-right: .8rem; flex-shrink: 0; }
+        .terminal-skill-name { color: #e2e8f0; }
+        .terminal-skill-level {
+            margin-left: .6rem;
+            padding: 1px 10px;
+            border-radius: 4px;
+            font-size: .65rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        .terminal-skill-level.advanced { background: rgba(0,255,136,0.15); color: #00ff88; }
+        .terminal-skill-level.intermediate { background: rgba(130,170,255,0.15); color: #82aaff; }
+
+        /* ============================================
+           PROJECTS
+           ============================================ */
+        .projects-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 1.5rem;
+        }
+        .project-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 12px; overflow: hidden; transition: .3s; cursor: pointer;
+        }
+        .project-card:hover {
+            border-color: var(--accent); transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .project-thumb { width: 100%; height: 160px; background: var(--bg-code); position: relative; overflow: hidden; }
+        .project-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .project-thumb .play-btn {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+            width: 50px; height: 50px; border-radius: 50%;
+            background: rgba(0,212,170,0.9);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--bg-primary); font-size: 1.2rem;
+            opacity: 0; transition: .3s;
+        }
+        .project-card:hover .play-btn { opacity: 1; }
+        .project-thumb .placeholder {
+            width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg,var(--bg-code),var(--bg-card));
+            color: var(--text-muted); font-size: 2.5rem;
+        }
+        .project-info { padding: 1rem 1.2rem; }
+        .project-info h3 { font-size: .95rem; font-weight: 600; margin-bottom: .4rem; }
+        .project-info p { font-size: .8rem; color: var(--text-secondary); line-height: 1.5; }
+        .project-tag {
+            display: inline-block; margin-top: .6rem;
+            padding: 2px 10px; border-radius: 20px;
+            font-size: .65rem; font-weight: 600;
+            background: var(--accent-dim); color: var(--accent);
+        }
+
+        /* ============================================
+           CONTACT
+           ============================================ */
+        #contact { background: var(--bg-secondary); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        .contact-info-card {
+            display: flex; align-items: center; gap: 1rem;
+            padding: 1.2rem 1.5rem;
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 12px; margin-bottom: 1rem; transition: .3s;
+        }
+        .contact-info-card:hover { border-color: var(--accent); }
+        .contact-icon {
+            width: 48px; height: 48px; border-radius: 12px;
+            background: var(--accent-dim);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--accent); font-size: 1.2rem; flex-shrink: 0;
+        }
+        .contact-info-card h4 { font-size: .85rem; color: var(--text-muted); font-weight: 500; }
+        .contact-info-card p { font-size: .95rem; font-weight: 600; }
+        .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+        .form-group { display: flex; flex-direction: column; gap: .4rem; }
+        .form-group label { font-size: .8rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+        .form-group input, .form-group textarea {
+            padding: .85rem 1rem; background: var(--bg-code); border: 1px solid var(--border);
+            border-radius: 8px; color: var(--text-primary); font-family: 'Inter',sans-serif;
+            font-size: .9rem; transition: .3s; outline: none;
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); box-shadow: 0 0 15px rgba(0,212,170,0.1); }
+        .form-group textarea { min-height: 120px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            text-align: center; padding: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted); font-size: .85rem;
+        }
+        footer .social-links { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1rem; }
+        footer .social-links a {
+            width: 40px; height: 40px; border-radius: 50%;
+            border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-secondary); transition: .3s;
+        }
+        footer .social-links a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            .nav-links.active {
+                display: flex; flex-direction: column;
+                position: absolute; top: 64px; left: 0; right: 0;
+                background: var(--bg-primary); padding: 2rem; gap: 1.5rem;
+                border-bottom: 1px solid var(--border);
+            }
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-text h1 { font-size: 2.2rem; }
+            .hero-text .subtitle { margin: 0 auto 2rem; }
+            .hero-buttons { justify-content: center; }
+            .hero-image .avatar-wrapper { width: 220px; height: 220px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .projects-grid { grid-template-columns: 1fr 1fr; }
+            .terminal-body { padding: 1rem 1.2rem; font-size: .75rem; }
+        }
+        @media (max-width: 480px) { .projects-grid { grid-template-columns: 1fr; } }
+
+        /* ============================================
+           SCROLL ANIMATIONS
+           ============================================ */
+        .fade-up { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<!-- ============================================
+     NAVIGATION
+     ============================================ -->
+<nav>
+    <div class="nav-logo">&lt;<span>Engineer</span>/&gt;</div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark theme">
+        <span class="icon" id="themeIcon">☀️</span>
+        <span class="label" id="themeLabel">Light</span>
+    </button>
+    <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('active')">
+        <i class="fas fa-bars"></i>
+    </div>
+</nav>
+
+<!-- ============================================
+     HERO SECTION
+     ============================================ -->
+<section class="hero" id="home">
+    <div class="hero-grid">
+        <div class="hero-text">
+            <!-- ============================================================
+                 🟢 EDIT [NAME]: Change "Your Name" to your actual name
+                 ============================================================ -->
+            <h1>Hi, I'm <span class="accent">Zunayed Ahmmed</span></h1>
+
+            <!-- ============================================================
+                 🟢 EDIT [TAGLINE]: Change the subtitle text below
+                 ============================================================ -->
+            <p class="subtitle">Electrical & Telecommunication Engineer specializing in Industrial Automation, PLC/SCADA Systems, and Power System Design.</p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">View Projects</a>
+                <a href="#contact" class="btn btn-outline">Get In Touch</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="avatar-wrapper">
+                <!-- ============================================================
+                     🟢 EDIT [PHOTO]: Replace your photo here.
+                     OPTION A — Use a local file:
+                        Put your photo in the same folder as this HTML file,
+                        then replace the line below with:
+                        <img src="your-photo.jpg" alt="Your Name">
+                     OPTION B — Use a URL:
+                        <img src="https://your-photo-url.jpg" alt="Your Name">
+                     ============================================================ -->
+                     
+                <img src="https://uploads.onecompiler.io/44mpvmjav/44mpvnfkw/Screenshot%202026-04-27%20214245.jpg" alt="Your Name">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     ABOUT / EDUCATION
+     ============================================ -->
+<section id="about">
+    <div class="container">
+        <div class="section-header fade-up">
+            <h2>About <span class="accent">Me</span></h2>
+            <p>Education & Professional Background</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-text fade-up">
+                <!-- ============================================================
+                     🟢 EDIT [BIO]: Write your personal bio / summary below
+                     ============================================================ -->
+                <p>I am a passionate Electrical and Telecommunication Engineer with hands-on experience in industrial automation, power systems, and building management. My journey combines academic excellence with practical industrial exposure, including internship experience at NEDL and advanced certifications in pneumatic/hydraulic systems with PLC & HMI integration.</p>
+                <p>Currently pursuing my BSc in Electrical & Electronic Engineering (EEE), I bring a strong foundation in both theoretical knowledge and real-world industrial applications — from SCADA systems and VFD drives to IoT-based home automation and solar off-grid design.</p>
+            </div>
+            <div class="fade-up">
+                <div class="edu-card">
+                    <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <!-- ============================================================
+                         🟢 EDIT [EDUCATION]: Update education details below
+                         ============================================================ -->
+                    <h3>BSc in Electrical & Electronic Engineering (EEE)</h3>
+                    <p>Currently Ongoing</p>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-icon"><i class="fas fa-certificate"></i></div>
+                    <h3>Diploma in Electrical & Telecommunication Engineering</h3>
+                    <p>Completed</p>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-icon"><i class="fas fa-building"></i></div>
+                    <h3>Industrial Internship — NEDL</h3>
+                    <p>Completed</p>
+                </div>
+                 <div class="edu-card">
+                    <div class="edu-icon"><i class="fas fa-building"></i></div>
+                    <h3>Advanced Industrial Automation Training -     Ulterior engineering</h3>
+                    <p>Completed</p>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-icon"><i class="fas fa-cogs"></i></div>
+                    <h3>Advanced Pneumatic & Hydraulic System Design, Operation & Maintenance with PLC HMI</h3>
+                    <p>Completed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     SKILLS — TERMINAL STYLE (like reference image)
+     ============================================ -->
+<section id="skills">
+    <div class="container">
+        <div class="section-header fade-up">
+            <h2>Technical <span class="accent">Skills</span></h2>
+            <p>What I bring to the table</p>
+        </div>
+
+        <div class="skills-terminal fade-up">
+            <div class="terminal-header">
+                <div class="terminal-dot red"></div>
+                <div class="terminal-dot yellow"></div>
+                <div class="terminal-dot green"></div>
+                <span class="terminal-title">skills — bash</span>
+            </div>
+            <div class="terminal-body">
+
+                <!-- ============================================================
+                     🟢 EDIT [SKILLS]: Add, remove, or change skills below.
+                     Each skill is one line. Format:
+                        <div class="terminal-line">
+                            <span class="terminal-arrow">></span>
+                            <span class="terminal-skill-name">Skill Name</span>
+                            <span class="terminal-skill-level advanced">Advanced</span>
+                        </div>
+                     Use "advanced" or "intermediate" for the level class.
+                     ============================================================ -->
+
+                <div class="terminal-section-title">Electrical Skills</div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Solar Off-Grid System</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Electro Pneumatic System Design & Maintenance</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">FluidSim 6 Pneumatic</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">FluidSim 6 Hydraulic</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Electro Hydraulic System Design & Maintenance</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">IoT based Home Automation</span><span class="terminal-skill-level intermediate">Intermediate</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Desktop Hardware Troubleshooting</span><span class="terminal-skill-level intermediate">Intermediate</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">House Wiring</span><span class="terminal-skill-level intermediate">Intermediate</span></div>
+
+                <div class="terminal-section-title">Software Skills</div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Electrical AutoCAD</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Power System Design with ETAP</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Advance Microsoft Excel</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Microsoft Word</span><span class="terminal-skill-level intermediate">Intermediate</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Microsoft PowerPoint</span><span class="terminal-skill-level intermediate">Intermediate</span></div>
+
+                <div class="terminal-section-title">Industrial Case Study & Application / Others</div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Industrial Case Study & Application</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Building Automation</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">DDC</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">HVAC Control</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Entelweb, GCL+, Python</span><span class="terminal-skill-level intermediate">Intermediate</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Touch</span><span class="terminal-skill-level intermediate">Intermediate</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">CCNA</span><span class="terminal-skill-level intermediate">Intermediate</span></div>
+
+                <div class="terminal-section-title">Automation Skills</div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Siemens TIA Portal</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Allen Bradley PLC</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Delta PLC</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Mitsubishi PLC</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Schneider Electric</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">VFD</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">HMI</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Instrumentation</span><span class="terminal-skill-level intermediate">Intermediate</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Servo & Stepper</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Automation Design</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Close Loop Control</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">MCC & RLC</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">SCADA</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">SCADA based HMI & Visualization</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">SCADA based Energy & Alarm Management</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Security & Administration</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Data Acquisition</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Communication Protocol</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Advance SCADA Function</span><span class="terminal-skill-level advanced">Advanced</span></div>
+                <div class="terminal-line"><span class="terminal-arrow">></span><span class="terminal-skill-name">Industrial Reporting & Analysis</span><span class="terminal-skill-level advanced">Advanced</span></div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     PROJECTS (40 slots with YouTube embed)
+     ============================================ -->
+<section id="projects">
+    <div class="container">
+        <div class="section-header fade-up">
+            <h2>My <span class="accent">Projects</span></h2>
+            <p>Industrial projects & demonstrations</p>
+        </div>
+        <div class="projects-grid">
+
+            <!--
+            ============================================================
+            🟢 EDIT [PROJECTS]: How to add your projects
+            ============================================================
+
+            FOR EACH PROJECT:
+              1. YOUTUBE VIDEO:
+                 - Get your YouTube URL: https://www.youtube.com/watch?v=ABC123XYZ
+                 - Copy the VIDEO_ID (after v=): ABC123XYZ
+                 - Replace "YOUR_VIDEO_ID_X" below with it
+                 ei link ta  webside er html section ey thakbe
+
+              2. THUMBNAIL:
+                 - Auto-loads from YouTube
+                 - Or use your own: <img src="thumb.jpg" alt="Project">
+
+              3. TITLE & DESCRIPTION:
+                 - Edit the <h3> for project title
+                 - Edit the <p> for description
+                 - Edit the <span class="project-tag"> for category
+            ============================================================
+            -->
+
+            <!-- PROJECT 1 — 🟢 Replace YOUR_VIDEO_ID_1 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="hhttps://www.youtube.com/embed/YOUR_VIDEO_ID_3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>PLC-Based Conveyor Control</h3>
+                    <p>Siemens TIA Portal based conveyor belt automation with HMI interface and sensor integration.</p>
+                    <span class="project-tag">PLC</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 2 — 🟢 Replace YOUR_VIDEO_ID_2 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/1Am0TiXX4zo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>SCADA Monitoring System</h3>
+                    <p>Real-time industrial SCADA visualization with alarm management and data logging.</p>
+                    <span class="project-tag">SCADA</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 3 — 🟢 Replace YOUR_VIDEO_ID_3 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Solar Off-Grid System Design</h3>
+                    <p>Complete solar off-grid power system with battery bank, charge controller and inverter sizing.</p>
+                    <span class="project-tag">Solar</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 4 — 🟢 Replace YOUR_VIDEO_ID_4 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Electro-Pneumatic Sorting Machine</h3>
+                    <p>Automated sorting system using electro-pneumatic actuators with PLC sequencing.</p>
+                    <span class="project-tag">Pneumatic</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 5 — 🟢 Replace YOUR_VIDEO_ID_5 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_5" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Hydraulic Press Automation</h3>
+                    <p>Electro-hydraulic press system with pressure sensors and PLC-based sequence control.</p>
+                    <span class="project-tag">Hydraulic</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 6 — 🟢 Replace YOUR_VIDEO_ID_6 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_6" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>IoT Home Automation</h3>
+                    <p>WiFi-based smart home system with sensor monitoring and remote control via mobile app.</p>
+                    <span class="project-tag">IoT</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 7 — 🟢 Replace YOUR_VIDEO_ID_7 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_7" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>VFD Motor Speed Control</h3>
+                    <p>Variable Frequency Drive implementation for industrial motor speed regulation and energy saving.</p>
+                    <span class="project-tag">VFD</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 8 — 🟢 Replace YOUR_VIDEO_ID_8 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_8" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Allen Bradley PLC Programming</h3>
+                    <p>Industrial automation project using Allen Bradley PLC with ladder logic and function block programming.</p>
+                    <span class="project-tag">PLC</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 9 — 🟢 Replace YOUR_VIDEO_ID_9 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_9" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Delta PLC Application</h3>
+                    <p>Delta PLC based industrial control system with analog I/O and communication setup.</p>
+                    <span class="project-tag">PLC</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 10 — 🟢 Replace YOUR_VIDEO_ID_10 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_10" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Mitsubishi PLC Control System</h3>
+                    <p>Mitsubishi PLC integrated automation with GOT HMI and servo motor positioning.</p>
+                    <span class="project-tag">PLC</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 11 — 🟢 Replace YOUR_VIDEO_ID_11 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_11" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Schneider Electric PLC Project</h3>
+                    <p>Schneider Modicon PLC application with EcoStruxure SCADA integration.</p>
+                    <span class="project-tag">PLC</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 12 — 🟢 Replace YOUR_VIDEO_ID_12 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_12" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>HMI Touch Panel Design</h3>
+                    <p>Custom HMI interface design for industrial process monitoring and control.</p>
+                    <span class="project-tag">HMI</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 13 — 🟢 Replace YOUR_VIDEO_ID_13 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_13" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Servo Motor Positioning System</h3>
+                    <p>Precision servo motor control for CNC-style positioning with PLC integration.</p>
+                    <span class="project-tag">Servo</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 14 — 🟢 Replace YOUR_VIDEO_ID_14 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_14" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Stepper Motor Control</h3>
+                    <p>Stepper motor driver circuit with microcontroller-based speed and direction control.</p>
+                    <span class="project-tag">Stepper</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 15 — 🟢 Replace YOUR_VIDEO_ID_15 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_15" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Building Automation System</h3>
+                    <p>Integrated building management with HVAC, lighting and access control automation.</p>
+                    <span class="project-tag">BMS</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 16 — 🟢 Replace YOUR_VIDEO_ID_16 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_16" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>HVAC Control System</h3>
+                    <p>Temperature and humidity control system with DDC controllers and BACnet communication.</p>
+                    <span class="project-tag">HVAC</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 17 — 🟢 Replace YOUR_VIDEO_ID_17 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_17" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>DDC Controller Programming</h3>
+                    <p>Direct Digital Control system programming for building environmental management.</p>
+                    <span class="project-tag">DDC</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 18 — 🟢 Replace YOUR_VIDEO_ID_18 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_18" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>SCADA Energy Management</h3>
+                    <p>Energy monitoring and optimization system using SCADA with real-time analytics dashboard.</p>
+                    <span class="project-tag">SCADA</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 19 — 🟢 Replace YOUR_VIDEO_ID_19 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_19" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Industrial Alarm Management</h3>
+                    <p>Priority-based alarm system with escalation protocols and event logging via SCADA.</p>
+                    <span class="project-tag">SCADA</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 20 — 🟢 Replace YOUR_VIDEO_ID_20 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_20" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Data Acquisition System</h3>
+                    <p>Multi-channel DAQ system for industrial sensor data logging and trend analysis.</p>
+                    <span class="project-tag">DAQ</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 21 — 🟢 Replace YOUR_VIDEO_ID_21 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_21" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Modbus Communication Setup</h3>
+                    <p>RS485 Modbus RTU/TCP communication between PLC, HMI and industrial instruments.</p>
+                    <span class="project-tag">Protocol</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 22 — 🟢 Replace YOUR_VIDEO_ID_22 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_22" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Industrial Reporting System</h3>
+                    <p>Automated report generation with production data, OEE metrics and shift summaries.</p>
+                    <span class="project-tag">SCADA</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 23 — 🟢 Replace YOUR_VIDEO_ID_23 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_23" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>ETAP Power System Analysis</h3>
+                    <p>Load flow analysis, short circuit study and protection coordination using ETAP software.</p>
+                    <span class="project-tag">ETAP</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 24 — 🟢 Replace YOUR_VIDEO_ID_24 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_24" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>AutoCAD Electrical Drawing</h3>
+                    <p>Complete electrical schematic and panel layout design using AutoCAD Electrical.</p>
+                    <span class="project-tag">AutoCAD</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 25 — 🟢 Replace YOUR_VIDEO_ID_25 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_25" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>MCC Panel Design</h3>
+                    <p>Motor Control Center panel design with power and control circuit wiring diagrams.</p>
+                    <span class="project-tag">MCC</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 26 — 🟢 Replace YOUR_VIDEO_ID_26 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_26" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Closed Loop Temperature Control</h3>
+                    <p>PID-based closed loop temperature control system with PLC and thermocouple feedback.</p>
+                    <span class="project-tag">Control</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 27 — 🟢 Replace YOUR_VIDEO_ID_27 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_27" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>FluidSim Pneumatic Circuit</h3>
+                    <p>Complex pneumatic circuit design and simulation using FluidSim 6 software.</p>
+                    <span class="project-tag">Pneumatic</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 28 — 🟢 Replace YOUR_VIDEO_ID_28 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_28" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>FluidSim Hydraulic Circuit</h3>
+                    <p>Hydraulic system simulation with directional control valves and pressure sequencing.</p>
+                    <span class="project-tag">Hydraulic</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 29 — 🟢 Replace YOUR_VIDEO_ID_29 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_29" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>PLC-SCADA Integration</h3>
+                    <p>Full integration of PLC control with SCADA visualization and historical data logging.</p>
+                    <span class="project-tag">SCADA</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 30 — 🟢 Replace YOUR_VIDEO_ID_30 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_30" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>SCADA Security & Administration</h3>
+                    <p>User role management, access control and cybersecurity configuration for SCADA systems.</p>
+                    <span class="project-tag">SCADA</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 31 — 🟢 Replace YOUR_VIDEO_ID_31 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_31" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Industrial Instrumentation Setup</h3>
+                    <p>Calibration and configuration of pressure, temperature, flow and level transmitters.</p>
+                    <span class="project-tag">Instrumentation</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 32 — 🟢 Replace YOUR_VIDEO_ID_32 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_32" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>CCNA Network Setup</h3>
+                    <p>Industrial network configuration with Cisco switches, VLANs and routing protocols.</p>
+                    <span class="project-tag">Networking</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 33 — 🟢 Replace YOUR_VIDEO_ID_33 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_33" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Python Industrial Automation</h3>
+                    <p>Python scripts for industrial data processing, Modbus communication and PLC interfacing.</p>
+                    <span class="project-tag">Python</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 34 — 🟢 Replace YOUR_VIDEO_ID_34 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_34" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>House Wiring Project</h3>
+                    <p>Complete residential electrical wiring with MCB distribution board and earthing system.</p>
+                    <span class="project-tag">Wiring</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 35 — 🟢 Replace YOUR_VIDEO_ID_35 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_35" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Industrial Case Study — NEDL</h3>
+                    <p>Real-world industrial case study from NEDL internship covering power distribution systems.</p>
+                    <span class="project-tag">Case Study</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 36 — 🟢 Replace YOUR_VIDEO_ID_36 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_36" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Touch Panel HMI Design</h3>
+                    <p>Custom touch panel interface for machine operator control with recipe management.</p>
+                    <span class="project-tag">HMI</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 37 — 🟢 Replace YOUR_VIDEO_ID_37 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_37" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Entelweb Building Management</h3>
+                    <p>Building management system configuration using Entelweb platform with GCL+ programming.</p>
+                    <span class="project-tag">BMS</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 38 — 🟢 Replace YOUR_VIDEO_ID_38 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_38" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>PLC-Based Traffic Light Control</h3>
+                    <p>Traffic signal control system with pedestrian crossing and emergency vehicle priority.</p>
+                    <span class="project-tag">PLC</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 39 — 🟢 Replace YOUR_VIDEO_ID_39 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_39" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Water Level Automation</h3>
+                    <p>Automatic water tank level control with float switches, pumps and PLC-based monitoring.</p>
+                    <span class="project-tag">PLC</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 40 — 🟢 Replace YOUR_VIDEO_ID_40 -->
+            <div class="project-card fade-up">
+                <div class="project-thumb">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_40" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Industrial Safety System</h3>
+                    <p>Safety PLC implementation with emergency stop circuits, light curtains and safety relay modules.</p>
+                    <span class="project-tag">Safety</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     CONTACT
+     ============================================ -->
+<section id="contact">
+    <div class="container">
+        <div class="section-header fade-up">
+            <h2>Get In <span class="accent">Touch</span></h2>
+            <p>Let's work together on your next project</p>
+        </div>
+        <div class="contact-grid">
+            <div class="fade-up">
+                <!-- ============================================================
+                     🟢 EDIT [CONTACT]: Change email, phone, location, LinkedIn below
+                     ============================================================ -->
+                <div class="contact-info-card">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>zircryston1@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-info-card">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>01850855864</p>
+                    </div>
+                </div>
+                <div class="contact-info-card">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <h4>Location</h4>
+                        <p>Bangladesh</p>
+                    </div>
+                </div>
+                <div class="contact-info-card">
+                    <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
+                    <div>
+                        <h4>LinkedIn</h4>
+                        <!-- 🟢 EDIT: Replace # with your LinkedIn URL -->
+                        <p><a href="#">linkedin.com/in/yourprofile</a></p>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form fade-up" onsubmit="event.preventDefault(); alert('Message sent! (Configure backend to actually send)');">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Email</label>
+                        <input type="email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" placeholder="Project Inquiry">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea placeholder="Write your message here..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer>
+    <div class="social-links">
+        <!-- ============================================================
+             🟢 EDIT [SOCIAL]: Replace # with your actual social media URLs
+             ============================================================ -->
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+    <!-- 🟢 EDIT: Replace "Your Name" with your actual name -->
+    <p>&copy; 2026 Your Name. All rights reserved.</p>
+</footer>
+
+<!-- ============================================
+     SCRIPTS
+     ============================================ -->
+<script>
+    // Scroll fade-in animation
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Smooth scroll
+    document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            document.getElementById('navLinks').classList.remove('active');
+        });
+    });
+
+    // Theme toggle
+    function toggleTheme() {
+        document.body.classList.toggle('light');
+        const isLight = document.body.classList.contains('light');
+        document.getElementById('themeIcon').textContent = isLight ? '🌙' : '☀️';
+        document.getElementById('themeLabel').textContent = isLight ? 'Dark' : 'Light';
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    }
+    (function() {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light') {
+            document.body.classList.add('light');
+            document.getElementById('themeIcon').textContent = '🌙';
+            document.getElementById('themeLabel').textContent = 'Dark';
+        }
+    })();
+</script>
+
+</body>
+</html>
